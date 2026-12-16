@@ -1,111 +1,33 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import url("https://fonts.cdnfonts.com/css/alte-haas-grotesk");
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@layer base {
+body { @apply bg-white text-black; font-family: "Alte Haas Grotesk", sans-serif; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@layer components {
+.header { @apply z-10 flex w-full flex-wrap items-center justify-between px-10 py-2; }
+.header-overlay { @apply absolute top-0 left-0 text-white; text-shadow: 2px 2px 3px rgb(0 0 0 / 0.7); }
+.header-solid { @apply border-b-4 border-red-900 bg-black text-white; }
+.logo { @apply h-12 w-12 object-contain; }
+.menu-button { @apply md:hidden; }
+.nav { @apply hidden w-full flex-col gap-3 py-2 md:flex md:w-auto md:flex-row md:gap-14; }
+.nav-open { @apply flex; }
+.nav-link { @apply text-xl hover:underline; }
+.nav-link-active { @apply underline underline-offset-4; }
+.header-overlay .nav-link-active { @apply decoration-red-900 decoration-4; }
+.header-solid .nav-link-active { @apply decoration-red-700 decoration-4; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+.hero { @apply flex h-screen flex-col items-center justify-center bg-black bg-cover bg-fixed bg-center bg-no-repeat px-6 text-center text-white; text-shadow: 3px 3px 5px rgb(0 0 0 / 0.7); }
+.hero, .hero * { font-family: "Alte Haas Grotesk", sans-serif; }
+.hero-title { @apply text-5xl font-bold md:text-9xl; }
+.hero-subtitle { @apply mt-3 text-xl; }
 
-body {
-  margin: 0;
-}
+.footer { @apply flex w-full flex-col items-center gap-1 bg-black bg-cover bg-fixed bg-center px-4 py-2 text-xs text-white; text-shadow: 2px 2px 3px rgb(0 0 0 / 0.7); }
+.footer-nav { @apply flex flex-wrap justify-center gap-6; }
+.footer-link { @apply hover:underline hover:decoration-red-700 hover:decoration-4 hover:underline-offset-4; }
+.footer-note { @apply text-xs; }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.section { @apply bg-white px-6 py-32 text-center text-black; }
+.section-title { @apply text-3xl font-bold text-red-900; }
 }

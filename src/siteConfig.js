@@ -1,5 +1,5 @@
 export const site = {
-  logo: "/logo.svg",
+  logo: "logo.svg",
   nav: [
     { label: "Home", path: "/" },
     { label: "About Us", path: "/about" },
@@ -9,7 +9,7 @@ export const site = {
   hero: {
     title: "The Basement",
     subtitle: "YYC Photography Studio",
-    image: "/background.webp",
+    image: "background.webp",
   },
   pages: {
     about: { title: "About", text: "Studio story goes here" },

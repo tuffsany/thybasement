@@ -7,9 +7,10 @@ export default function Header() {
 
   return (
     <header className="header header-overlay">
-      <Link to="/" aria-label="Home">
+      <Link to="/home" aria-label="Home">
         <img src={site.logo} alt="" className="logo" />
       </Link>
+
       <button type="button" className="menu-button" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? "Close" : "Menu"}
       </button>

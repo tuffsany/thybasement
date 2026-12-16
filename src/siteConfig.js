@@ -1,5 +1,5 @@
-import logoImg from "../assets/logo.svg";
-import heroImg from "../assets/background.webp";
+import logoImg from "./assets/logo.svg";
+import heroImg from "./assets/background.webp";
 
 export const site = {
   logo: logoImg,

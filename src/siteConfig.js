@@ -1,7 +1,10 @@
+import logoImg from "../assets/logo.svg";
+import heroImg from "../assets/background.webp";
+
 export const site = {
-  logo: "logo.svg",
+  logo: logoImg,
   nav: [
-    { label: "Home", path: "/" },
+    { label: "Home", path: "/home" },
     { label: "About Us", path: "/about" },
     { label: "Gallery", path: "/gallery" },
     { label: "Account", path: "/account" },
@@ -9,7 +12,7 @@ export const site = {
   hero: {
     title: "The Basement",
     subtitle: "YYC Photography Studio",
-    image: "background.webp",
+    image: heroImg,
   },
   pages: {
     about: { title: "About", text: "Studio story goes here" },

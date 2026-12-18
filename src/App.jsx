@@ -15,7 +15,7 @@ export default function App() {
       <Header />
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/artists/:slug" element={<ArtistPage />} />
           <Route path="/account" element={<Account />} />

@@ -1,26 +1,39 @@
+@font-face {
+font-family: 'Alte Haas Grotesk';
+font-style: normal;
+font-weight: 400;
+src: local('Alte Haas Grotesk'), url('https://cdnfonts.com') format('woff');
+}
+@font-face {
+font-family: 'Alte Haas Grotesk';
+font-style: normal;
+font-weight: 700;
+src: local('Alte Haas Grotesk'), url('https://cdnfonts.com') format('woff');
+}
+
 @import url("https://fonts.cdnfonts.com/css/alte-haas-grotesk");
 @import "tailwindcss";
 
 @layer base {
 body { @apply bg-white text-black; font-family: "Alte Haas Grotesk", sans-serif; }
+input, textarea, select, button { font-family: inherit; }
 }
 
 @layer components {
 .header { @apply z-10 flex w-full flex-wrap items-center justify-between px-10 py-2; }
 .header-overlay { @apply absolute top-0 left-0 text-white; text-shadow: 2px 2px 3px rgb(0 0 0 / 0.7); }
-.header-solid { @apply border-b-4 border-red-900 bg-black text-white; }
+.header-solid { @apply border-b-4 border-red-700 bg-black text-white; }
 .logo { @apply h-12 w-12 object-contain; }
 .menu-button { @apply md:hidden; }
 .nav { @apply hidden w-full flex-col gap-3 py-2 md:flex md:w-auto md:flex-row md:gap-14; }
 .nav-open { @apply flex; }
 .nav-link { @apply text-xl hover:underline; }
 .nav-link-active { @apply underline underline-offset-4; }
-.header-overlay .nav-link-active { @apply decoration-red-900 decoration-4; }
+.header-overlay .nav-link-active { @apply decoration-red-700 decoration-4; }
 .header-solid .nav-link-active { @apply decoration-red-700 decoration-4; }
 
 .hero { @apply flex h-screen flex-col items-center justify-center bg-black bg-cover bg-fixed bg-center bg-no-repeat px-6 text-center text-white; text-shadow: 3px 3px 5px rgb(0 0 0 / 0.7); }
-.hero, .hero * { font-family: "Alte Haas Grotesk", sans-serif; }
-.hero-title { @apply text-5xl font-bold md:text-9xl; }
+.hero-title { @apply text-5xl font-bold md:text-7xl; }
 .hero-subtitle { @apply mt-3 text-xl; }
 
 .footer { @apply flex w-full flex-col items-center gap-1 bg-black bg-cover bg-fixed bg-center px-4 py-2 text-xs text-white; text-shadow: 2px 2px 3px rgb(0 0 0 / 0.7); }
@@ -28,6 +41,154 @@ body { @apply bg-white text-black; font-family: "Alte Haas Grotesk", sans-serif;
 .footer-link { @apply hover:underline hover:decoration-red-700 hover:decoration-4 hover:underline-offset-4; }
 .footer-note { @apply text-xs; }
 
-.section { @apply bg-white px-6 py-32 text-center text-black; }
-.section-title { @apply text-3xl font-bold text-red-900; }
+.section { @apply mx-6 mb-12 rounded-2xl bg-black/70 px-6 py-16 text-center text-white md:mx-auto md:max-w-4xl; }
+.section-title { @apply text-3xl font-bold text-white; }
+
+.auth-page { @apply flex min-h-screen items-center justify-center px-6 text-black; }
+.auth-card { @apply flex w-full max-w-sm flex-col gap-4 bg-black p-8 text-white shadow-xl rounded-md; }
+.auth-title { @apply text-center text-2xl font-bold; }
+.auth-error { @apply bg-white px-3 py-2 text-center text-sm text-red-900; }
+.auth-input { @apply border border-neutral-500 bg-white px-4 py-2 text-black focus:outline-2 focus:outline-red-700; }
+.auth-button { @apply bg-red-700 px-6 py-2 text-center text-white hover:bg-red-800 disabled:opacity-50; }
+.auth-link { @apply text-sm underline; }
+
+.editor { @apply mx-auto my-12 flex max-w-xl flex-col gap-5 rounded-md bg-black p-8 text-white shadow-xl; }
+.editor-title { @apply text-center text-3xl font-bold; }
+.field { @apply mt-1 block w-full border border-neutral-500 bg-white px-3 py-2 text-black focus:outline-2 focus:outline-red-700; }
+.slot { @apply flex flex-col gap-2 rounded-md border border-neutral-700 p-3; }
+.thumb { @apply mt-2 h-24 w-24 object-cover; }
+}
+
+.artist { width: 100%; color: white; text-align: center; }
+
+.avatar {
+display: block;
+width: 12rem;
+aspect-ratio: 4 / 5;
+object-fit: cover;
+border-radius: 0;
+}
+.artist .avatar { align-self: flex-start; }
+
+.shots-grid {
+display: grid;
+gap: 1.5rem;
+grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+align-items: start;
+text-align: left;
+padding: 0 1.5rem 3rem;
+}
+
+.shots-grid figure { margin: 0; }
+.shots-grid img { display: block; width: 100%; height: auto; }
+
+.editor input[type="file"] { display: block; margin-top: 0.5rem; }
+.editor input[type="file"]::file-selector-button {
+margin-right: 0.75rem;
+padding: 0.5rem 1rem;
+border: 0;
+background: #b91c1c;
+color: white;
+font: inherit;
+cursor: pointer;
+}
+.editor input[type="file"]::file-selector-button:hover { background: #991b1b; }
+
+main {
+display: flow-root;
+min-height: 100vh;
+background: url("./assets/background.webp") center / cover no-repeat fixed;
+}
+
+.people {
+display: flow-root;
+width: 100%;
+padding: 7rem 1.5rem 7rem;
+color: white;
+text-align: center;
+text-shadow: 2px 2px 4px rgb(0 0 0 / 0.8);
+}
+
+.people-card {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.75rem;
+font-size: 1.25rem;
+transition: transform 0.25s ease;
+}
+
+.people-card .avatar {
+border: 6px solid white;
+transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.people-list {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 3rem;
+margin-top: 2.5rem;
+}
+
+.people-card span {
+text-decoration: underline;
+text-decoration-color: transparent;
+text-decoration-thickness: 4px;
+text-underline-offset: 6px;
+transition: text-decoration-color 0.25s ease;
+}
+
+.people-card:hover {
+transform: translateY(-3px);
+}
+
+.people-card:hover .avatar {
+border-color: var(--accent, #b91c1c);
+box-shadow: 0 12px 30px rgb(0 0 0 / 0.6);
+}
+
+.people-card:hover span {
+text-decoration-color: var(--accent, #7f1d1d);
+}
+
+/* Artist page hero: big photo on the left, text right aligned */
+.artist .hero {
+height: auto;
+min-height: 100vh;
+flex-direction: row;
+justify-content: space-between;
+gap: 3rem;
+padding: 7rem 4rem 3rem;
+}
+
+.artist .avatar {
+height: 75vh;
+width: auto;
+aspect-ratio: 4 / 5;
+align-self: center;
+flex-shrink: 0;
+}
+
+.artist .hero-text {
+display: flex;
+flex: 1;
+flex-direction: column;
+align-items: flex-end;
+text-align: right;
+}
+
+@media (max-width: 768px) {
+.artist .hero { flex-direction: column; padding: 6rem 1.5rem 2rem; }
+.artist .avatar { height: auto; width: 100%; }
+.artist .hero-text { align-items: center; text-align: center; }
+}
+
+.artist {
+display: flow-root;
+}
+
+.shots-grid img,
+.artist .avatar {
+border: 6px solid white;
 }

@@ -3,7 +3,7 @@ import { site } from "../siteConfig";
 
 export default function Footer() {
   return (
-    <footer className="footer" style={{ backgroundImage: `url(${site.hero.image})` }}>
+    <footer className="footer" style={{ backgroundImage: `var(--page-bg, url(${site.hero.image}))` }}>
       <nav className="footer-nav">
         {site.nav.map((item) => (
           <Link key={item.path} to={item.path} className="footer-link">
